@@ -1,0 +1,11 @@
+<meta charset="utf-8">
+<h2>BTEB IT Asset Report</h2>
+<p>Total Assets: {{ total }}</p>
+<h3>By Category</h3>
+<ul>{% for c in by_category %}<li>{{ c.name }}: {{ c.n }}</li>{% endfor %}</ul>
+<h3>Assigned Assets</h3>
+<ul>{% for a in assigned %}<li>{{ a.asset }} - {{ a.employee }}</li>{% empty %}<li>None</li>{% endfor %}</ul>
+<h3>Pending Repairs</h3>
+<ul>{% for r in repairs %}<li>{{ r }}</li>{% empty %}<li>None</li>{% endfor %}</ul>
+<button onclick="window.print()">Print</button>
+<a href="/admin/">Back</a>
