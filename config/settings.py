@@ -141,12 +141,18 @@ LOGOUT_REDIRECT_URL = "login"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        "NAME": "bteb_db",
-        "USER": "root",
-        "PASSWORD": os.getenv("DB_PASSWORD"),
-        "HOST": "127.0.0.1",
-        "PORT": "3306",
+        "NAME": os.getenv("MYSQLDATABASE", "bteb_db"),
+        "USER": os.getenv("MYSQLUSER", "root"),
+        "PASSWORD": os.getenv("MYSQLPASSWORD", os.getenv("DB_PASSWORD")),
+        "HOST": os.getenv("MYSQLHOST", "127.0.0.1"),
+        "PORT": os.getenv("MYSQLPORT", "3306"),
     }
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+DEBUG = os.getenv("DEBUG", "1") == "1"
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".railway.app"]
+CSRF_TRUSTED_ORIGINS = ["https://*.railway.app"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
+MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
