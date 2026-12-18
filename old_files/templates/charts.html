@@ -1,0 +1,15 @@
+<div class="grid charts">
+  <div class="box"><h3>Device status</h3><canvas id="status"></canvas></div>
+  <div class="box"><h3>Devices by category</h3><canvas id="category"></canvas></div>
+</div>
+{{ charts|json_script:"chart-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const data = JSON.parse(document.getElementById("chart-data").textContent);
+  const colors = {Assigned:"#2563eb", Available:"#10b981", Maintenance:"#f59e0b"};
+  new Chart(document.getElementById("status"), {type:"doughnut", data:{labels:data.status.labels,
+    datasets:[{data:data.status.values, backgroundColor:data.status.labels.map(l => colors[l])}]}});
+  new Chart(document.getElementById("category"), {type:"bar", data:{labels:data.category.labels,
+    datasets:[{label:"Devices", data:data.category.values, backgroundColor:"#6366f1"}]},
+    options:{scales:{y:{beginAtZero:true, ticks:{precision:0}}}}});
+</script>

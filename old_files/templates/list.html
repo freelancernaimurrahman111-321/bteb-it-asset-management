@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ title }}</h1>
+<p><a class="btn" href="{% url 'add' slug %}">Add new</a></p>
+<div class="box"><table>
+  <tr>{% for h in heads %}<th>{{ h }}</th>{% endfor %}<th>Action</th></tr>
+  {% for pk, cells in rows %}
+  <tr>{% for c in cells %}<td>{{ c }}</td>{% endfor %}
+    <td><a class="btn" href="{% url 'edit' slug pk %}">Edit</a>
+      <form method="post" action="{% url 'delete' slug pk %}" style="display:inline"
+            onsubmit="return confirm('Delete this record?')">{% csrf_token %}<button class="red">Delete</button></form></td></tr>
+  {% empty %}<tr><td>Nothing here yet. Use "Add new".</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,31 +1,14 @@
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  body { font-family: Inter, Arial, sans-serif; margin: 0; min-height: 100vh; color: #fff;
-    background: radial-gradient(circle at 15% 25%, #1e3a8a, transparent 45%),
-                radial-gradient(circle at 85% 100%, #312e81, transparent 50%), #080d1a; }
-  main { max-width: 800px; margin: 0 auto; padding: 50px 20px; text-align: center; }
-  p.sub { color: #a5b4fc; }
-  .cards { display: flex; gap: 15px; flex-wrap: wrap; margin: 30px 0; }
-  .card { flex: 1; min-width: 180px; padding: 22px; border-radius: 16px; color: #94a3b8;
-    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
-  .card b { display: block; margin-top: 8px; font-size: 36px; color: #fff; }
-  .btn { display: inline-block; margin: 5px; padding: 11px 20px; border: 0; border-radius: 8px;
-    color: #fff; font-size: 14px; text-decoration: none; cursor: pointer;
-    background: linear-gradient(135deg, #3b82f6, #8b5cf6); }
-</style>
-<main>
-  <h1>BTEB IT Asset Dashboard</h1>
-  <p class="sub">Manage assets, employees and services</p>
-  <div class="cards">
-    <div class="card">Total Assets<b>{{ total }}</b></div>
-    <div class="card">Available<b>{{ available }}</b></div>
-    <div class="card">Assigned<b>{{ assigned }}</b></div>
-  </div>
-  <a class="btn" href="/admin/">Manage Data</a>
-  <a class="btn" href="/admin/assets/report/">Reports</a>
-  <form method="post" action="{% url 'logout' %}" style="display:inline">
-    {% csrf_token %}
-    <button class="btn">Logout</button>
-  </form>
-</main>
+{% extends "base.html" %}{% block content %}<h1>Dashboard</h1>
+<div class="grid">
+  <div class="box">Total devices<span class="big">{{ total }}</span></div>
+  <div class="box">Available<span class="big">{{ available }}</span></div>
+  <div class="box">Assigned<span class="big">{{ assigned }}</span></div>
+  <div class="box">Employees<span class="big">{{ staff }}</span></div>
+</div>
+{% include "charts.html" %}
+<div class="box"><h3>Devices in use</h3><table>
+  <tr><th>Device</th><th>Employee</th><th>Date</th></tr>
+  {% for a in active %}<tr><td>{{ a.asset }}</td><td>{{ a.employee }}</td><td>{{ a.assigned_at|date:"d M Y" }}</td></tr>
+  {% empty %}<tr><td colspan="3">No device is assigned.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

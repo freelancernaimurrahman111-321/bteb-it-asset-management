@@ -20,4 +20,11 @@ class User(AbstractUser):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
     objects = UserManager()
-    
+
+
+    class Category(models.Model):
+     name = models.CharField(max_length=100, unique=True)
+     is_active = models.BooleanField(default=True) # নতুন ফিল্ড
+
+    def __str__(self):
+        return self.name

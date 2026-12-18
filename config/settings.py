@@ -136,3 +136,17 @@ TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "login"
+
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": "bteb_db",
+        "USER": "root",
+        "PASSWORD": os.getenv("DB_PASSWORD"),
+        "HOST": "127.0.0.1",
+        "PORT": "3306",
+    }
+}
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>Assignments</h1>
+<div class="box"><h3>Assign a device</h3>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button>Assign</button></form></div>
+<div class="box"><table>
+  <tr><th>Device</th><th>Employee</th><th>Assigned</th><th>Returned</th></tr>
+  {% for a in records %}
+  <tr><td>{{ a.asset }}</td><td>{{ a.employee }}</td><td>{{ a.assigned_at|date:"d M Y" }}</td>
+    <td>{% if a.returned_at %}{{ a.returned_at|date:"d M Y" }}{% else %}
+      <form method="post" action="{% url 'give_back' a.pk %}">{% csrf_token %}<button>Return</button></form>{% endif %}</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}
